@@ -73,6 +73,28 @@ services:
       - internal
     restart: unless-stopped
 
+  # The Docker VM itself, which cAdvisor's per-container view misses: available memory, swap,
+  # memory pressure (PSI) and the kernel's OOM kills. /proc and /sys are the VM's own.
+  node-exporter:
+    image: prom/node-exporter:v1.13.1
+    command:
+      - --path.procfs=/host/proc
+      - --path.sysfs=/host/sys
+      - --collector.disable-defaults
+      - --collector.meminfo
+      - --collector.vmstat
+      - --collector.pressure
+      - --collector.loadavg
+      - --collector.cpu
+      - --collector.diskstats
+    pid: host
+    volumes:
+      - /proc:/host/proc:ro
+      - /sys:/host/sys:ro
+    networks:
+      - internal
+    restart: unless-stopped
+
 volumes:
   data:
 

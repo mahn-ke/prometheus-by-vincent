@@ -11,6 +11,10 @@ scrape_configs:
     static_configs:
       - targets: ['cadvisor:8080']
 
+  - job_name: 'node'
+    static_configs:
+      - targets: ['node-exporter:9100']
+
   # Auto-discover containers via Docker socket; scrapes those opted-in with label prometheus.scrape=true
   # Only containers on the prometheus-by-vincent_internal network are reachable and considered
   - job_name: 'docker-containers'
