@@ -1,7 +1,7 @@
 #http
 services:
   oauth2-proxy:
-    image: quay.io/oauth2-proxy/oauth2-proxy:v7.15.6
+    image: quay.io/oauth2-proxy/oauth2-proxy:v7.15.6@sha256:c3415e8660af553f5e18f5d90db050614c02493c0ac6260ac59442f6d9b12048
     command:
       - --provider=oidc
       - --oidc-issuer-url=${OAUTH_URL}
@@ -42,7 +42,7 @@ services:
     restart: unless-stopped
 
   prometheus:
-    image: ghcr.io/mahn-ke/prometheus-by-vincent/prometheus:latest
+    image: ghcr.io/mahn-ke/prometheus-by-vincent/prometheus:latest@sha256:082d83c8ac643ae520cc9d8890f456f3dfae659f52bb315648a52c42ba1c6882
     user: root
     command:
       - --config.file=/etc/prometheus/prometheus.yml
@@ -58,7 +58,7 @@ services:
     restart: unless-stopped
 
   cadvisor:
-    image: gcr.io/cadvisor/cadvisor:v0.55.1
+    image: gcr.io/cadvisor/cadvisor:v0.55.1@sha256:3de2bd5203120b866d74a9b283b2ffb8ec382fbf9dc321814700c6ea6f44ec57
     privileged: true
     volumes:
       - /:/rootfs:ro
@@ -76,7 +76,7 @@ services:
   # The Docker VM itself, which cAdvisor's per-container view misses: available memory, swap,
   # memory pressure (PSI) and the kernel's OOM kills. /proc and /sys are the VM's own.
   node-exporter:
-    image: prom/node-exporter:v1.13.1
+    image: prom/node-exporter:v1.13.1@sha256:7296504d4ada44b7d7ab4431e27e9f9900d8488f8d55842f4b12ae2704e16dfe
     command:
       - --path.procfs=/host/proc
       - --path.sysfs=/host/sys
