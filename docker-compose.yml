@@ -42,7 +42,7 @@ services:
     restart: unless-stopped
 
   prometheus:
-    image: ghcr.io/mahn-ke/prometheus-by-vincent/prometheus:latest@sha256:4b5f9216c05fd0c18f4c81b7d94930fae85abf1a9e5e0d00ddcbeb76e8a6bfc4
+    image: ghcr.io/mahn-ke/prometheus-by-vincent/prometheus:latest@sha256:9c4b90d179d6a8b34d9461dd3acceabd2b7862592ef105c282ba8d42671a5f4c
     user: root
     command:
       - --config.file=/etc/prometheus/prometheus.yml
